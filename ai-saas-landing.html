@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAI — AI SaaS Landing Page</title>
+  <meta name="description" content="NovaAI helps teams automate workflows, generate content, and unlock insights with enterprise-ready AI." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: rgba(255,255,255,0.06);
+      --text: #f5f7ff;
+      --muted: #aab3d1;
+      --primary: #7c5cff;
+      --primary-2: #22d3ee;
+      --accent: #8b5cf6;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,92,255,0.22), transparent 30%),
+        radial-gradient(circle at top right, rgba(34,211,238,0.18), transparent 28%),
+        linear-gradient(180deg, #0a0f1f 0%, #0b1020 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 15, 31, 0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 8px 24px rgba(124, 92, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: 0 12px 30px rgba(124, 92, 255, 0.28);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      border-color: var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
+      color: #dbe5ff;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.05;
+      margin: 0 0 1rem;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 1.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin-top: 1rem;
+      color: var(--muted);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.2rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(124,92,255,0.35), transparent 60%);
+    }
+
+    .window-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .dashboard {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .panel {
+      background: rgba(8, 13, 28, 0.75);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    .panel h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .chart {
+      margin-top: 1rem;
+      height: 120px;
+      border-radius: 14px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01)),
+        linear-gradient(90deg, rgba(124,92,255,0.2), rgba(34,211,238,0.18));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-title h2 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .logos {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .logo {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+      color: #d3daf3;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .features-grid,
+    .pricing-grid,
+    .testimonials-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .features-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature,
+    .price-card,
+    .testimonial,
+    .cta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(124,92,255,0.25), rgba(34,211,238,0.22));
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 1.25rem;
+    }
+
+    .feature h3,
+    .price-card h3,
+    .testimonial h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .feature p,
+    .testimonial p,
+    .price-card p,
+    .price-card li {
+      color: var(--muted);
+    }
+
+    .pricing-grid {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+    }
+
+    .price-card.featured {
+      border-color: rgba(124,92,255,0.7);
+      transform: translateY(-6px);
+      background: linear-gradient(180deg, rgba(124,92,255,0.14), rgba(255,255,255,0.05));
+    }
+
+    .price {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin: 1rem 0 0.25rem;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.4rem;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .quote {
+      font-size: 1.02rem;
+      margin-bottom: 1rem;
+    }
+
+    .author {
+      color: #dce6ff;
+      font-weight: 600;
+    }
+
+    .cta-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, rgba(124,92,255,0.18), rgba(34,211,238,0.12));
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .features-grid,
+      .pricing-grid,
+      .testimonials-grid,
+      .logos {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      section {
+        padding: 3.5rem 0;
+      }
+
+      .features-grid,
+      .pricing-grid,
+      .testimonials-grid,
+      .logos {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">N</div>
+        <span>NovaAI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="#pricing">See Plans</a>
+        <a class="btn btn-primary" href="#cta">Start Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">⚡ Trusted by fast-growing AI-first teams</div>
+          <h1>Launch smarter workflows with one powerful AI platform.</h1>
+          <p>
+            NovaAI helps startups and enterprises automate operations, generate high-converting content,
+            analyze customer data, and deploy AI copilots—without the usual complexity.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#cta">Start 14-day free trial</a>
+            <a class="btn btn-secondary" href="#features">Explore features</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>10x</strong> faster workflows</div>
+            <div class="stat"><strong>99.9%</strong> uptime SLA</div>
+            <div class="stat"><strong>120+</strong> integrations</div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="AI analytics dashboard preview">
+          <div class="window-bar">
+            <div class="window-dot"></div>
+            <div class="window-dot"></div>
+            <div class="window-dot"></div>
+          </div>
+          <div class="dashboard">
+            <div class="panel">
+              <h3>AI Campaign Copilot</h3>
+              <p>Generated 12 launch-ready ad variants from one product brief in 18 seconds.</p>
+              <div class="chart">
+                <svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M0 95 C40 100, 60 72, 100 78 S165 30, 205 42 S280 90, 320 60 S370 18, 400 28" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M0 105 C40 104, 70 88, 110 90 S175 52, 220 63 S285 98, 330 82 S378 52, 400 58" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+                </svg>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Live Insights</h3>
+              <p>Revenue opportunity score increased by 28% after automated customer segmentation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Built for modern product, sales, and operations teams</h2>
+          <p>Scale faster with AI automation that plugs into your existing stack.</p>
+        </div>
+        <div class="logos">
+          <div class="logo">LUMA</div>
+          <div class="logo">ORBIT</div>
+          <div class="logo">PULSE</div>
+          <div class="logo">NEXA</div>
+          <div class="logo">ASTRA</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Everything you need to ship AI-powered growth</h2>
+          <p>From content generation to analytics and workflow automation, NovaAI gives your team one place to build, test, and scale.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature">
+            <div class="feature-icon">🤖</div>
+            <h3>Custom AI Copilots</h3>
+            <p>Create branded assistants trained on your docs, product data, and workflows for support, internal ops, and sales enablement.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">📈</div>
+            <h3>Actionable Analytics</h3>
+            <p>Turn raw usage, revenue, and customer feedback into decision-ready insights with natural-language reporting.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">⚙️</div>
+            <h3>Workflow Automation</h3>
+            <p>Connect CRMs, support tools, and databases to automate repetitive tasks with AI-driven logic and triggers.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">✍️</div>
+            <h3>Content Generation</h3>
+            <p>Produce landing pages, email sequences, ad copy, product descriptions, and social posts in your brand voice.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>Enterprise Security</h3>
+            <p>Role-based access, audit logs, SSO support, encryption at rest, and privacy-first architecture built for scale.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🔌</div>
+            <h3>120+ Integrations</h3>
+            <p>Sync data across Slack, HubSpot, Notion, Salesforce, Stripe, Airtable, and more with low-friction setup.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <h2>Simple pricing for every stage</h2>
+          <p>Start free, scale when you need more automation, seats, and model usage.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Starter</h3>
+            <p>For founders and solo operators testing AI workflows.</p>
+            <div class="price">$19<span>/month</span></div>
+            <ul class="clean">
+              <li>✓ 3 AI workflows</li>
+              <li>✓ 1,000 AI credits</li>
+              <li>✓ Basic integrations</li>
+              <li>✓ Email support</li>
+            </ul>
+            <a class="btn btn-secondary" href="#cta">Choose Starter</a>
+          </article>
+
+          <article class="price-card featured">
+            <h3>Growth</h3>
+            <p>For teams ready to automate execution and scale performance.</p>
+            <div class="price">$79<span>/month</span></div>
+            <ul class="clean">
+              <li>✓ Unlimited workflows</li>
+              <li>✓ 10,000 AI credits</li>
+              <li>✓ Advanced analytics</li>
+              <li>✓ Priority support</li>
+            </ul>
+            <a class="btn btn-primary" href="#cta">Choose Growth</a>
+          </article>
+
+          <article class="price-card">
+            <h3>Enterprise</h3>
+            <p>For larger orgs with compliance, security, and custom deployment needs.</p>
+            <div class="price">Custom</div>
+            <ul class="clean">
+              <li>✓ Unlimited usage tiers</li>
+              <li>✓ SSO + audit logs</li>
+              <li>✓ Dedicated success manager</li>
+              <li>✓ Custom integrations</li>
+            </ul>
+            <a class="btn btn-secondary" href="#cta">Talk to Sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>Loved by teams shipping faster</h2>
+          <p>Here’s what customers say after adopting NovaAI across their workflows.</p>
+        </div>
+        <div class="testimonials-grid">
+          <article class="testimonial">
+            <div class="quote">“NovaAI replaced three disconnected tools and cut our campaign production time by over 70%.”</div>
+            <div class="author">Maya Chen — Head of Growth, Orbit Labs</div>
+          </article>
+          <article class="testimonial">
+            <div class="quote">“We launched an internal support copilot in a week and instantly reduced repetitive tickets for our ops team.”</div>
+            <div class="author">Daniel Ross — COO, Nexa Commerce</div>
+          </article>
+          <article class="testimonial">
+            <div class="quote">“The insights layer alone paid for the platform. Our team spots expansion opportunities much earlier now.”</div>
+            <div class="author">Priya Shah — VP Revenue, Astra Cloud</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>Frequently asked questions</h2>
+          <p>Everything you need to know before getting started.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature">
+            <h3>Can I use my own data?</h3>
+            <p>Yes. NovaAI supports document uploads, structured data sources, and direct integrations to train workflows on your business context.</p>
+          </article>
+          <article class="feature">
+            <h3>Is there a free trial?</h3>
+            <p>Absolutely. Every paid plan starts with a 14-day free trial, so your team can validate workflows before committing.</p>
+          </article>
+          <article class="feature">
+            <h3>Do you offer enterprise support?</h3>
+            <p>Yes. Enterprise customers receive onboarding help, architecture guidance, premium SLAs, and dedicated support channels.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 style="margin:0 0 0.5rem;">Ready to turn AI into real business leverage?</h2>
+            <p style="margin:0; color: var(--muted);">Start your free trial today and deploy your first AI workflow in minutes.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:hello@novaai.example">Book a demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 NovaAI. All rights reserved.</div>
+      <div>AI automation • Analytics • Copilots</div>
+    </div>
+  </footer>
+</body>
+</html>
